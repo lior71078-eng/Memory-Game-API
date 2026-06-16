@@ -1,0 +1,55 @@
+const startBtn = document.getElementById("startBtn");
+const gameType = document.getElementById("gameType");
+
+startBtn.addEventListener("click", async () => {
+
+    const selectedOption = gameType.value;
+
+    console.log(selectedOption);
+
+    if (selectedOption === "harry") {
+
+        const response = await fetch(
+            "https://hp-api.onrender.com/api/characters"
+        );
+
+        const data = await response.json();
+
+        const characters = data.filter(
+            character => character.image
+        );
+
+        const selectedCharacters = characters
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 6);
+
+        console.log(selectedCharacters);
+
+        const cards = [
+    ...selectedCharacters,
+    ...selectedCharacters
+];
+
+cards.sort(() => Math.random() - 0.5);
+
+console.log(cards);
+       const gameBoard = document.getElementById("gameBoard");
+
+gameBoard.innerHTML = "";
+
+cards.forEach(card => {
+
+gameBoard.innerHTML += `
+    <div class="card">
+        <img
+            src="${card.image}"
+            width="150"
+            height="200"
+        >
+    </div>
+`;
+
+});
+    }
+
+});
