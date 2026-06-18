@@ -1,8 +1,10 @@
 let firstCard = null;
 let secondCard = null;
+let matches = 0;
 
 const startBtn = document.getElementById("startBtn");
 const gameType = document.getElementById("gameType");
+const message = document.getElementById("message");
 
 startBtn.addEventListener("click", async () => {
 
@@ -45,13 +47,12 @@ cards.forEach(card => {
 gameBoard.innerHTML += `
     <div class="card" data-image="${card.image}">
         <img
-            src="${card.image}"
+            src="back-card.jpg"
             width="150"
             height="200"
         >
     </div>
 `;
-
 });
 
 const allCards = document.querySelectorAll(".card");
@@ -59,6 +60,14 @@ const allCards = document.querySelectorAll(".card");
 allCards.forEach(card => {
 
     card.addEventListener("click", () => {
+
+        const img = card.querySelector("img");
+
+        img.src = card.dataset.image;
+
+        if(firstCard === card){
+    return;
+}
 
         if(!firstCard){
 
@@ -68,29 +77,29 @@ allCards.forEach(card => {
 
 }
 else{
-
     secondCard = card;
-
     console.log("Second Card");
-
     if(firstCard.dataset.image === secondCard.dataset.image){
-
-        console.log("MATCH!");
-
+    console.log("MATCH!");
+    matches++;
+    if(matches === 6){
+        message.textContent = "🎉 You Win! 🎉";
     }
-    else{
-
-        console.log("NO MATCH!");
-
-    }
-
     firstCard = null;
     secondCard = null;
 }
 
+else{
+    console.log("NO MATCH!");
+    setTimeout(() => {
+        firstCard.querySelector("img").src = "back-card.jpg";
+        secondCard.querySelector("img").src = "back-card.jpg";
+        firstCard = null;
+        secondCard = null;
+        }, 1000);
+}
+}
     });
-
 });
     }
-
 });
