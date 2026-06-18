@@ -1,3 +1,6 @@
+let firstCard = null;
+let secondCard = null;
+
 const startBtn = document.getElementById("startBtn");
 const gameType = document.getElementById("gameType");
 
@@ -48,6 +51,35 @@ gameBoard.innerHTML += `
         >
     </div>
 `;
+
+});
+
+const allCards = document.querySelectorAll(".card");
+
+allCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        if(!firstCard){
+    firstCard = card.dataset.image;
+    console.log("First:", firstCard);
+}
+else{
+    secondCard = card.dataset.image;
+    console.log("Second:", secondCard);
+
+    if(firstCard === secondCard){
+        console.log("MATCH!");
+    }
+    else{
+        console.log("NO MATCH!");
+    }
+
+    firstCard = null;
+    secondCard = null;
+}
+
+    });
 
 });
     }
