@@ -40,7 +40,7 @@ gameBoard.innerHTML = "";
 cards.forEach(card => {
 
 gameBoard.innerHTML += `
-    <div class="card">
+    <div class="card" data-image="${card.image}">
         <img
             src="${card.image}"
             width="150"
