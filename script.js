@@ -61,18 +61,27 @@ allCards.forEach(card => {
     card.addEventListener("click", () => {
 
         if(!firstCard){
-    firstCard = card.dataset.image;
-    console.log("First:", firstCard);
+
+    firstCard = card;
+
+    console.log("First Card");
+
 }
 else{
-    secondCard = card.dataset.image;
-    console.log("Second:", secondCard);
 
-    if(firstCard === secondCard){
+    secondCard = card;
+
+    console.log("Second Card");
+
+    if(firstCard.dataset.image === secondCard.dataset.image){
+
         console.log("MATCH!");
+
     }
     else{
+
         console.log("NO MATCH!");
+
     }
 
     firstCard = null;
