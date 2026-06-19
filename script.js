@@ -8,7 +8,12 @@ const message = document.getElementById("message");
 
 startBtn.addEventListener("click", async () => {
 
-    const selectedOption = gameType.value;
+    let selectedOption = gameType.value;
+
+    if (selectedOption === "random") {
+    selectedOption = Math.random() < 0.5 ? "harry" : "dogs";
+    console.log(selectedOption);
+}
 
     console.log(selectedOption);
 
@@ -91,15 +96,130 @@ else{
 
 else{
     console.log("NO MATCH!");
-    setTimeout(() => {
-        firstCard.querySelector("img").src = "back-card.jpg";
-        secondCard.querySelector("img").src = "back-card.jpg";
-        firstCard = null;
-        secondCard = null;
-        }, 1000);
+    const first = firstCard;
+const second = secondCard;
+
+setTimeout(() => {
+
+    first.querySelector("img").src = "back-card.jpg";
+    second.querySelector("img").src = "back-card.jpg";
+
+}, 1000);
+
+firstCard = null;
+secondCard = null;
 }
 }
     });
 });
     }
+    if (selectedOption === "dogs") {
+
+        matches = 0;
+message.textContent = "";
+firstCard = null;
+secondCard = null;
+
+    const response = await fetch(
+        "https://dog.ceo/api/breeds/image/random/6"
+    );
+
+    const data = await response.json();
+
+    const selectedDogs = data.message;
+
+    const cards = [
+    ...selectedDogs,
+    ...selectedDogs
+];
+
+cards.sort(() => Math.random() - 0.5);
+
+const gameBoard = document.getElementById("gameBoard");
+
+gameBoard.innerHTML = "";
+
+cards.forEach(card => {
+
+    gameBoard.innerHTML += `
+        <div class="card" data-image="${card}">
+            <img
+                src="back-card.jpg"
+                width="150"
+                height="200"
+            >
+        </div>
+    `;
+
+});
+
+const allCards = document.querySelectorAll(".card");
+
+allCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const img = card.querySelector("img");
+
+        img.src = card.dataset.image;
+
+        if(firstCard === card){
+            return;
+        }
+
+        if(!firstCard){
+
+            firstCard = card;
+
+        }
+        else{
+
+            secondCard = card;
+
+            if(firstCard.dataset.image === secondCard.dataset.image){
+
+                matches++;
+
+                if(matches === 6){
+                    message.textContent = "🎉 You Win! 🎉";
+                }
+
+                firstCard = null;
+                secondCard = null;
+            }
+           else{
+
+    const first = firstCard;
+    const second = secondCard;
+
+    setTimeout(() => {
+
+        first.querySelector("img").src = "back-card.jpg";
+        second.querySelector("img").src = "back-card.jpg";
+
+    }, 1000);
+
+    firstCard = null;
+    secondCard = null;
+}
+        }
+    });
+});
+
+    console.log(selectedDogs);
+
+}
+
+if (selectedOption === "countries") {
+
+    const response = await fetch(
+    "https://restcountries.com/v3.1/all?fields=flags"
+);
+
+    const data = await response.json();
+
+    console.log(data);
+
+}
+
 });
