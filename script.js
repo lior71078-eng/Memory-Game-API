@@ -8,6 +8,10 @@ const message = document.getElementById("message");
 
 startBtn.addEventListener("click", async () => {
     let selectedOption = gameType.value;
+    if (!selectedOption) {
+        alert("Please choose a category");
+        return;
+    }
     if (selectedOption === "random") {
         const games = ["harry", "dogs", "countries"];
         selectedOption = games[Math.floor(Math.random() * games.length)];
